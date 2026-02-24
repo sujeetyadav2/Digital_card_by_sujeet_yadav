@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Cards by Sihora | 9302756802</title>
+<meta name="description" content="Sihora ka pehla Digital Card Service! Wedding, Birthday, Anniversary, Party - sirf ₹199 se!">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Noto+Serif+Devanagari:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#FFD700;--gold-d:#C9A84C;
+  --maroon:#7B1C2A;--pink:#FF2D78;
+  --cyan:#00F5FF;--green:#39FF14;
+  --dark:#08000F;--card-bg:#0f000f;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--dark);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+  color:white;
+}
+
+/* ===================== HERO ===================== */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:40px 20px;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(ellipse at top,#1a0030 0%,#08000F 60%);
+}
+/* Animated grid */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,215,0,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,215,0,.04) 1px,transparent 1px);
+  background-size:50px 50px;
+  animation:gridMove 15s linear infinite;
+  pointer-events:none;
+}
+@keyframes gridMove{to{background-position:50px 50px;}}
+
+/* Stars */
+.stars-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,.7) 0%,transparent 100%),
+    radial-gradient(1px 1px at 30% 8%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 55% 30%,rgba(255,255,255,.6) 0%,transparent 100%),
+    radial-gradient(1px 1px at 75% 12%,rgba(255,255,255,.7) 0%,transparent 100%),
+    radial-gradient(1px 1px at 90% 35%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 20% 75%,rgba(255,255,255,.6) 0%,transparent 100%),
+    radial-gradient(1px 1px at 65% 80%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 85% 65%,rgba(255,255,255,.7) 0%,transparent 100%),
+    radial-gradient(1px 1px at 45% 55%,rgba(255,255,255,.4) 0%,transparent 100%);
+  animation:twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+.hero-badge{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--maroon),#C41540);
+  color:var(--gold);
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  padding:6px 18px;border-radius:20px;
+  border:1px solid var(--gold-d);
+  margin-bottom:20px;
+  position:relative;z-index:1;
+  animation:badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 10px rgba(255,215,0,.2);}50%{box-shadow:0 0 25px rgba(255,215,0,.5);}}
+
+.hero-title{
+  font-size:clamp(36px,8vw,72px);
+  font-weight:900;line-height:1;
+  position:relative;z-index:1;
+  margin-bottom:8px;
+}
+.hero-title span{
+  background:linear-gradient(135deg,var(--gold),#FF6B2B,var(--pink),var(--gold));
+  background-size:300% 300%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:titleShift 4s ease infinite;
+}
+@keyframes titleShift{0%{background-position:0 50%;}50%{background-position:100% 50%;}100%{background-position:0 50%;}}
+
+.hero-hi{
+  font-family:'Noto Serif Devanagari',serif;
+  font-size:clamp(20px,5vw,36px);
+  color:rgba(255,255,255,.8);
+  font-weight:400;margin-bottom:20px;
+  position:relative;z-index:1;
+}
+.hero-sub{
+  font-size:14px;color:rgba(255,255,255,.5);
+  max-width:500px;line-height:1.8;
+  position:relative;z-index:1;margin-bottom:30px;
+}
+.hero-sub strong{color:var(--gold);}
+
+/* Price pills */
+.price-pills{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  position:relative;z-index:1;margin-bottom:30px;
+}
+.pill{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  padding:8px 16px;border-radius:24px;
+  font-size:12px;font-weight:600;
+  transition:all .3s ease;cursor:default;
+}
+.pill:hover{background:rgba(255,215,0,.1);border-color:var(--gold-d);}
+.pill .price{color:var(--gold);font-size:13px;}
+
+/* CTA buttons */
+.cta-row{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+  position:relative;z-index:1;
+}
+.cta-wa{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  color:white;font-size:14px;font-weight:700;
+  padding:14px 28px;border-radius:32px;
+  text-decoration:none;
+  box-shadow:0 6px 24px rgba(37,211,102,.4);
+  transition:all .3s ease;
+  animation:waPulse 2.5s ease-in-out infinite;
+}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.3);}50%{box-shadow:0 6px 40px rgba(37,211,102,.7);}}
+.cta-wa:hover{transform:translateY(-4px);}
+
+.cta-scroll{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.7);font-size:14px;font-weight:600;
+  padding:14px 28px;border-radius:32px;
+  cursor:pointer;transition:all .3s ease;
+}
+.cta-scroll:hover{background:rgba(255,255,255,.1);}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,.3);font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;z-index:1;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  animation:bounce 2s ease-in-out infinite;
+}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+
+/* ===================== STATS BAR ===================== */
+.stats{
+  background:linear-gradient(90deg,var(--maroon),#C41540,var(--maroon));
+  padding:16px 20px;
+  display:flex;justify-content:center;gap:0;flex-wrap:wrap;
+}
+.stat{
+  text-align:center;padding:8px 24px;
+  border-right:1px solid rgba(255,255,255,.1);
+}
+.stat:last-child{border-right:none;}
+.stat-num{font-size:22px;font-weight:900;color:var(--gold);}
+.stat-lbl{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.6);text-transform:uppercase;}
+
+/* ===================== SECTION HEADER ===================== */
+.sec-header{
+  text-align:center;padding:50px 20px 30px;
+}
+.sec-tag{
+  display:inline-block;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold-d);margin-bottom:10px;
+}
+.sec-title{
+  font-size:clamp(24px,5vw,40px);font-weight:900;
+  background:linear-gradient(90deg,var(--gold),white,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.sec-sub{font-size:13px;color:rgba(255,255,255,.4);margin-top:8px;}
+
+/* ===================== CARDS GRID ===================== */
+.cards-section{padding:0 16px 60px;}
+.cards-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:20px;
+}
+
+/* Card Item */
+.card-item{
+  background:linear-gradient(145deg,#0f000f,#1a001a,#0f000f);
+  border-radius:20px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+  transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease;
+  cursor:pointer;
+  position:relative;
+}
+.card-item:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 30px var(--card-glow,rgba(255,215,0,.15));
+  border-color:var(--card-accent,rgba(255,215,0,.3));
+}
+
+/* Color themes per card type */
+.card-item.wedding{--card-glow:rgba(201,168,76,.2);--card-accent:rgba(201,168,76,.4);}
+.card-item.birthday{--card-glow:rgba(255,45,120,.2);--card-accent:rgba(255,45,120,.4);}
+.card-item.anniversary{--card-glow:rgba(201,72,91,.2);--card-accent:rgba(201,72,91,.4);}
+.card-item.party{--card-glow:rgba(57,255,20,.15);--card-accent:rgba(57,255,20,.3);}
+.card-item.couple{--card-glow:rgba(255,45,85,.2);--card-accent:rgba(255,45,85,.4);}
+.card-item.baby{--card-glow:rgba(255,182,193,.2);--card-accent:rgba(255,182,193,.4);}
+.card-item.diwali{--card-glow:rgba(255,140,0,.2);--card-accent:rgba(255,140,0,.4);}
+.card-item.graduation{--card-glow:rgba(100,200,255,.2);--card-accent:rgba(100,200,255,.4);}
+.card-item.propose{--card-glow:rgba(255,105,180,.2);--card-accent:rgba(255,105,180,.4);}
+.card-item.shop{--card-glow:rgba(0,255,127,.2);--card-accent:rgba(0,255,127,.4);}
+.card-item.holi{--card-glow:rgba(255,100,100,.2);--card-accent:rgba(255,100,100,.4);}
+.card-item.eid{--card-glow:rgba(100,255,100,.2);--card-accent:rgba(100,255,100,.4);}
+
+/* Preview area */
+.card-preview{
+  height:200px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:70px;position:relative;overflow:hidden;
+  transition:all .4s ease;
+}
+.card-item:hover .card-preview{height:220px;}
+
+/* Preview animated backgrounds per type */
+.card-item.wedding .card-preview{background:radial-gradient(ellipse,#3d0810,#1a0005);}
+.card-item.birthday .card-preview{background:radial-gradient(ellipse,#200040,#0a0010);}
+.card-item.anniversary .card-preview{background:radial-gradient(ellipse,#2a0010,#0f0005);}
+.card-item.party .card-preview{background:radial-gradient(ellipse,#050020,#020010);}
+.card-item.couple .card-preview{background:radial-gradient(ellipse,#1a0010,#080005);}
+.card-item.baby .card-preview{background:radial-gradient(ellipse,#1a0030,#0a0020);}
+.card-item.diwali .card-preview{background:radial-gradient(ellipse,#2a1500,#100800);}
+.card-item.graduation .card-preview{background:radial-gradient(ellipse,#001a2a,#000a10);}
+.card-item.propose .card-preview{background:radial-gradient(ellipse,#1a0020,#0a0010);}
+.card-item.shop .card-preview{background:radial-gradient(ellipse,#001a10,#000a05);}
+.card-item.holi .card-preview{background:radial-gradient(ellipse,#1a0505,#0a0002);}
+.card-item.eid .card-preview{background:radial-gradient(ellipse,#001a05,#000a02);}
+
+.preview-emoji{
+  position:relative;z-index:2;
+  animation:floatEmoji 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px rgba(255,255,255,.2));
+  transition:all .4s ease;
+}
+.card-item:hover .preview-emoji{
+  filter:drop-shadow(0 0 30px var(--card-glow));
+  transform:scale(1.1);
+}
+@keyframes floatEmoji{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-10px) rotate(3deg);}}
+
+/* Floating mini elements */
+.preview-floats{
+  position:absolute;inset:0;pointer-events:none;
+}
+.float-el{
+  position:absolute;font-size:14px;opacity:.4;
+  animation:floatAround var(--d,5s) var(--dl,0s) ease-in-out infinite alternate;
+}
+@keyframes floatAround{from{transform:translateY(0) translateX(0);}to{transform:translateY(-20px) translateX(10px);}}
+
+/* Shimmer on hover */
+.card-preview::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 0%,rgba(255,255,255,.04) 50%,transparent 100%);
+  transform:translateX(-100%);
+  transition:transform .6s ease;
+}
+.card-item:hover .card-preview::after{transform:translateX(100%);}
+
+/* Card info */
+.card-info{padding:18px 18px 16px;}
+.ci-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.ci-name{
+  font-size:17px;font-weight:700;
+  background:linear-gradient(90deg,white,rgba(255,255,255,.7));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.ci-price{
+  background:linear-gradient(135deg,var(--maroon),#C41540);
+  color:var(--gold);font-size:12px;font-weight:700;
+  padding:4px 12px;border-radius:14px;
+  border:1px solid rgba(201,168,76,.3);
+  white-space:nowrap;
+}
+.ci-desc{font-size:11.5px;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:12px;}
+.ci-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  font-size:9px;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 10px;border-radius:10px;
+  color:rgba(255,255,255,.4);
+}
+
+/* View Demo button */
+.view-demo{
+  display:block;width:100%;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  color:rgba(255,255,255,.6);
+  font-size:12px;font-weight:600;letter-spacing:1px;
+  padding:10px;border-radius:10px;margin-top:10px;
+  cursor:pointer;transition:all .3s ease;
+  text-align:center;text-decoration:none;
+  font-family:'Poppins',sans-serif;
+}
+.view-demo:hover{
+  background:var(--card-accent,rgba(255,215,0,.1));
+  border-color:var(--card-accent,rgba(255,215,0,.3));
+  color:white;
+}
+
+/* ===================== HOW IT WORKS ===================== */
+.how{
+  background:linear-gradient(160deg,#0f000f,#1a001a,#0f000f);
+  padding:50px 20px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.how-grid{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;
+  margin-top:20px;
+}
+.how-step{
+  text-align:center;padding:24px 16px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;
+  transition:all .3s ease;
+}
+.how-step:hover{background:rgba(255,215,0,.04);border-color:rgba(255,215,0,.15);}
+.step-num{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--maroon),#C41540);
+  color:var(--gold);font-size:18px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 12px;
+  border:1px solid rgba(201,168,76,.3);
+}
+.step-icon{font-size:28px;margin-bottom:10px;}
+.step-title{font-size:14px;font-weight:700;margin-bottom:6px;}
+.step-desc{font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.7;}
+
+/* ===================== PROMO SECTION ===================== */
+.promo{
+  background:linear-gradient(135deg,#1a0030,#08000F,#1a0010);
+  padding:60px 20px;text-align:center;
+  position:relative;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.promo::before{
+  content:'💍';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-size:300px;opacity:.02;
+  animation:spinSlow 60s linear infinite;
+  pointer-events:none;
+}
+@keyframes spinSlow{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+.promo-title{
+  font-size:clamp(24px,5vw,42px);font-weight:900;
+  line-height:1.2;margin-bottom:12px;position:relative;z-index:1;
+}
+.promo-title span{
+  background:linear-gradient(90deg,var(--gold),var(--pink),var(--cyan),var(--gold));
+  background-size:300% 300%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:titleShift 3s ease infinite;
+}
+.promo-sub{
+  font-size:14px;color:rgba(255,255,255,.5);
+  max-width:500px;margin:0 auto 30px;line-height:1.8;
+  position:relative;z-index:1;
+}
+
+/* BIG WhatsApp button */
+.big-wa{
+  display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  color:white;font-size:18px;font-weight:900;
+  padding:18px 40px;border-radius:40px;
+  text-decoration:none;
+  box-shadow:0 8px 40px rgba(37,211,102,.5);
+  transition:all .3s ease;
+  position:relative;z-index:1;
+  animation:bigWaPulse 2s ease-in-out infinite;
+  letter-spacing:.5px;
+}
+@keyframes bigWaPulse{
+  0%,100%{box-shadow:0 8px 40px rgba(37,211,102,.4);transform:scale(1);}
+  50%{box-shadow:0 8px 60px rgba(37,211,102,.8);transform:scale(1.03);}
+}
+.wa-emoji{font-size:24px;}
+
+.contact-info{
+  margin-top:24px;position:relative;z-index:1;
+}
+.contact-info p{font-size:12px;color:rgba(255,255,255,.3);margin-bottom:4px;}
+.contact-num{font-size:22px;font-weight:700;color:var(--gold);letter-spacing:2px;}
+
+/* ===================== FOOTER ===================== */
+.footer{
+  background:#050003;
+  padding:24px 20px;text-align:center;
+  border-top:1px solid rgba(255,255,255,.04);
+}
+.footer-brand{font-size:16px;font-weight:700;color:var(--gold);margin-bottom:4px;}
+.footer-text{font-size:11px;color:rgba(255,255,255,.2);}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:480px){
+  .stats{justify-content:center;}
+  .stat{padding:8px 14px;}
+  .cards-grid{grid-template-columns:1fr;}
+  .how-grid{grid-template-columns:1fr 1fr;}
+  .big-wa{font-size:15px;padding:15px 28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- =================== HERO =================== -->
+<section class="hero">
+  <div class="stars-bg"></div>
+
+  <div class="hero-badge">🎴 Sihora ka pehla Digital Card Service</div>
+
+  <h1 class="hero-title">
+    <span>Digital Cards</span>
+  </h1>
+  <div class="hero-hi">जो दिल को छू जाए ✨</div>
+
+  <p class="hero-sub">
+    Wedding se Birthday tak, Party se Propose tak —<br>
+    <strong>Sab kuch ek jagah, sirf ₹199 se shuru!</strong><br>
+    Photos + Countdown + Maps + Animations — sab milega!
+  </p>
+
+  <div class="price-pills">
+    <div class="pill">💒 Wedding <span class="price">₹499</span></div>
+    <div class="pill">🎂 Birthday <span class="price">₹299</span></div>
+    <div class="pill">💍 Anniversary <span class="price">₹399</span></div>
+    <div class="pill">🎉 Party <span class="price">₹299</span></div>
+    <div class="pill">💕 Couple <span class="price">₹199</span></div>
+    <div class="pill">🪔 Festival <span class="price">₹199</span></div>
+  </div>
+
+  <div class="cta-row">
+    <a class="cta-wa" href="https://wa.me/919302756802?text=Namaste!%20Mujhe%20Digital%20Card%20chahiye!%20%F0%9F%8E%B4" target="_blank">
+      💬 WhatsApp: 9302756802
+    </a>
+    <div class="cta-scroll" onclick="document.getElementById('cards').scrollIntoView({behavior:'smooth'})">
+      👇 Cards Dekho
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- =================== STATS =================== -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">30+</div><div class="stat-lbl">Card Types</div></div>
+  <div class="stat"><div class="stat-num">₹199</div><div class="stat-lbl">Se Shuru</div></div>
+  <div class="stat"><div class="stat-num">24hr</div><div class="stat-lbl">Delivery</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Satisfied</div></div>
+</div>
+
+<!-- =================== CARDS SECTION =================== -->
+<section id="cards">
+  <div class="sec-header">
+    <div class="sec-tag">✦ Our Collection ✦</div>
+    <h2 class="sec-title">Sabhi Card Types</h2>
+    <p class="sec-sub">Har occasion ke liye perfect digital card</p>
+  </div>
+
+  <div class="cards-section">
+  <div class="cards-grid">
+
+    <!-- WEDDING -->
+    <div class="card-item wedding">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:15%;left:10%;--d:4s;--dl:0s">🌺</span>
+          <span class="float-el" style="top:20%;right:12%;--d:5s;--dl:1s">✨</span>
+          <span class="float-el" style="bottom:20%;left:20%;--d:6s;--dl:.5s">🪔</span>
+          <span class="float-el" style="bottom:15%;right:15%;--d:4.5s;--dl:2s">🌸</span>
+        </div>
+        <span class="preview-emoji">💒</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Wedding Card</div>
+          <div class="ci-price">₹499</div>
+        </div>
+        <div class="ci-desc">Royal maroon-gold theme. Photos + countdown + Google Maps + fireworks. Sabse popular! 👑</div>
+        <div class="ci-tags">
+          <span class="tag">Photos</span><span class="tag">Countdown</span>
+          <span class="tag">Maps</span><span class="tag">Fireworks</span><span class="tag">QR Code</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Wedding%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- BIRTHDAY -->
+    <div class="card-item birthday">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:10%;left:15%;--d:3s;--dl:0s">🎈</span>
+          <span class="float-el" style="top:25%;right:10%;--d:4s;--dl:.5s">⭐</span>
+          <span class="float-el" style="bottom:20%;left:10%;--d:5s;--dl:1s">🎊</span>
+          <span class="float-el" style="bottom:10%;right:20%;--d:3.5s;--dl:1.5s">✨</span>
+        </div>
+        <span class="preview-emoji">🎂</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Birthday Card</div>
+          <div class="ci-price">₹299</div>
+        </div>
+        <div class="ci-desc">Neon pink-purple blast! Balloons, confetti, cake emoji animation. Party mood guaranteed! 🎉</div>
+        <div class="ci-tags">
+          <span class="tag">Balloons</span><span class="tag">Confetti</span>
+          <span class="tag">Photo</span><span class="tag">Countdown</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Birthday%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- ANNIVERSARY -->
+    <div class="card-item anniversary">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:15%;left:12%;--d:5s;--dl:0s">🌹</span>
+          <span class="float-el" style="top:20%;right:15%;--d:4s;--dl:1s">💕</span>
+          <span class="float-el" style="bottom:25%;left:18%;--d:6s;--dl:.5s">🌸</span>
+          <span class="float-el" style="bottom:12%;right:12%;--d:4.5s;--dl:2s">❤️</span>
+        </div>
+        <span class="preview-emoji">💍</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Anniversary Card</div>
+          <div class="ci-price">₹399</div>
+        </div>
+        <div class="ci-desc">Deep rose-gold romance. Couple photos, love journey timeline, rose petals animation. 💑</div>
+        <div class="ci-tags">
+          <span class="tag">Couple Photos</span><span class="tag">Timeline</span>
+          <span class="tag">Petals</span><span class="tag">Countdown</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Anniversary%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- PARTY -->
+    <div class="card-item party">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:10%;left:10%;--d:3s;--dl:0s">⚡</span>
+          <span class="float-el" style="top:20%;right:12%;--d:4s;--dl:.8s">🎵</span>
+          <span class="float-el" style="bottom:20%;left:15%;--d:5s;--dl:.3s">✦</span>
+          <span class="float-el" style="bottom:15%;right:10%;--d:3.5s;--dl:1.5s">🔊</span>
+        </div>
+        <span class="preview-emoji">🎉</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Party Invitation</div>
+          <div class="ci-price">₹299</div>
+        </div>
+        <div class="ci-desc">Neon cyberpunk vibe! Grid background, RSVP button, dress code, DJ night feel! 🎧</div>
+        <div class="ci-tags">
+          <span class="tag">Neon Theme</span><span class="tag">RSVP</span>
+          <span class="tag">Countdown</span><span class="tag">Dress Code</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Party%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- COUPLE -->
+    <div class="card-item couple">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:12%;left:14%;--d:4s;--dl:0s">💗</span>
+          <span class="float-el" style="top:22%;right:14%;--d:5s;--dl:.6s">💝</span>
+          <span class="float-el" style="bottom:22%;left:16%;--d:6s;--dl:.2s">🌹</span>
+          <span class="float-el" style="bottom:14%;right:16%;--d:4s;--dl:1.8s">💖</span>
+        </div>
+        <span class="preview-emoji">💕</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Couple Gift Card</div>
+          <div class="ci-price">₹199</div>
+        </div>
+        <div class="ci-desc">Cinematic dark romance! Love letter, memories grid, love meter, floating hearts. 💑</div>
+        <div class="ci-tags">
+          <span class="tag">Love Letter</span><span class="tag">Love Meter</span>
+          <span class="tag">Memories</span><span class="tag">Hearts</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Couple%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- BABY SHOWER -->
+    <div class="card-item baby">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:15%;left:12%;--d:4s;--dl:0s">⭐</span>
+          <span class="float-el" style="top:18%;right:14%;--d:5s;--dl:1s">🌙</span>
+          <span class="float-el" style="bottom:20%;left:18%;--d:6s;--dl:.5s">✨</span>
+          <span class="float-el" style="bottom:15%;right:12%;--d:4s;--dl:2s">💫</span>
+        </div>
+        <span class="preview-emoji">👶</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Baby Shower</div>
+          <div class="ci-price">₹299</div>
+        </div>
+        <div class="ci-desc">Soft pastel pink-blue theme. Naamkaran, baby arrival announcement. Bahut cute! 🍼</div>
+        <div class="ci-tags">
+          <span class="tag">Pastel Theme</span><span class="tag">Cute</span>
+          <span class="tag">Parents Photo</span><span class="tag">Due Date</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Baby%20Shower%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- DIWALI -->
+    <div class="card-item diwali">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:12%;left:10%;--d:3s;--dl:0s">🪔</span>
+          <span class="float-el" style="top:18%;right:12%;--d:4s;--dl:.8s">✨</span>
+          <span class="float-el" style="bottom:20%;left:14%;--d:5s;--dl:.4s">🌟</span>
+          <span class="float-el" style="bottom:12%;right:16%;--d:3.5s;--dl:1.6s">🎆</span>
+        </div>
+        <span class="preview-emoji">🪔</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Diwali Greetings</div>
+          <div class="ci-price">₹199</div>
+        </div>
+        <div class="ci-desc">Warm orange-gold diya theme. Fireworks, diyas, Laxmi puja vibes. Business ke liye bhi! ✨</div>
+        <div class="ci-tags">
+          <span class="tag">Fireworks</span><span class="tag">Diyas</span>
+          <span class="tag">Gold Theme</span><span class="tag">Hindi Text</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Diwali%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- GRADUATION -->
+    <div class="card-item graduation">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:14%;left:12%;--d:4s;--dl:0s">⭐</span>
+          <span class="float-el" style="top:20%;right:14%;--d:5s;--dl:.7s">📜</span>
+          <span class="float-el" style="bottom:22%;left:16%;--d:6s;--dl:.3s">✨</span>
+          <span class="float-el" style="bottom:14%;right:12%;--d:4s;--dl:1.7s">🏆</span>
+        </div>
+        <span class="preview-emoji">🎓</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Graduation Card</div>
+          <div class="ci-price">₹249</div>
+        </div>
+        <div class="ci-desc">Royal blue-gold academic theme. Degree complete, topper congratulations. Parents ke liye! 📚</div>
+        <div class="ci-tags">
+          <span class="tag">Photo</span><span class="tag">Achievement</span>
+          <span class="tag">Confetti</span><span class="tag">Certificate</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Graduation%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- PROPOSE -->
+    <div class="card-item propose">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:14%;left:12%;--d:4s;--dl:0s">💘</span>
+          <span class="float-el" style="top:18%;right:14%;--d:5s;--dl:.9s">🌹</span>
+          <span class="float-el" style="bottom:22%;left:16%;--d:6s;--dl:.4s">💍</span>
+          <span class="float-el" style="bottom:14%;right:12%;--d:3.5s;--dl:1.8s">✨</span>
+        </div>
+        <span class="preview-emoji">💘</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Propose Card</div>
+          <div class="ci-price">₹199</div>
+        </div>
+        <div class="ci-desc">Valentine's red theme. "Will you be mine?" animated text. Pyaar ka perfect izhaar! 😍</div>
+        <div class="ci-tags">
+          <span class="tag">Hearts</span><span class="tag">Roses</span>
+          <span class="tag">Animated</span><span class="tag">Romantic</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Propose%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- SHOP OPENING -->
+    <div class="card-item shop">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:12%;left:10%;--d:4s;--dl:0s">🎊</span>
+          <span class="float-el" style="top:20%;right:12%;--d:5s;--dl:.6s">✨</span>
+          <span class="float-el" style="bottom:20%;left:14%;--d:6s;--dl:.2s">🏆</span>
+          <span class="float-el" style="bottom:12%;right:16%;--d:3.5s;--dl:1.6s">⭐</span>
+        </div>
+        <span class="preview-emoji">🏪</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Shop Opening</div>
+          <div class="ci-price">₹499</div>
+        </div>
+        <div class="ci-desc">Professional green-gold business theme. Grand opening, discount offers, Maps location. 🚀</div>
+        <div class="ci-tags">
+          <span class="tag">Business</span><span class="tag">Maps</span>
+          <span class="tag">Offer</span><span class="tag">Professional</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Shop%20Opening%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- HOLI -->
+    <div class="card-item holi">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:14%;left:12%;--d:3s;--dl:0s">🌈</span>
+          <span class="float-el" style="top:18%;right:14%;--d:4s;--dl:.8s">🎨</span>
+          <span class="float-el" style="bottom:22%;left:16%;--d:5s;--dl:.3s">✨</span>
+          <span class="float-el" style="bottom:14%;right:12%;--d:3.5s;--dl:1.7s">💦</span>
+        </div>
+        <span class="preview-emoji">🌈</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Holi Card</div>
+          <div class="ci-price">₹199</div>
+        </div>
+        <div class="ci-desc">Vibrant rainbow color splash! Bura na mano Holi hai vibes. Bade-bacche sab pasand karenge! 🎨</div>
+        <div class="ci-tags">
+          <span class="tag">Colors</span><span class="tag">Rainbow</span>
+          <span class="tag">Festive</span><span class="tag">Fun</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Holi%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+    <!-- EID -->
+    <div class="card-item eid">
+      <div class="card-preview">
+        <div class="preview-floats">
+          <span class="float-el" style="top:12%;left:12%;--d:4s;--dl:0s">🌙</span>
+          <span class="float-el" style="top:20%;right:14%;--d:5s;--dl:.7s">⭐</span>
+          <span class="float-el" style="bottom:20%;left:16%;--d:6s;--dl:.3s">✨</span>
+          <span class="float-el" style="bottom:12%;right:12%;--d:4s;--dl:1.8s">🕌</span>
+        </div>
+        <span class="preview-emoji">🌙</span>
+      </div>
+      <div class="card-info">
+        <div class="ci-top">
+          <div class="ci-name">Eid Mubarak</div>
+          <div class="ci-price">₹199</div>
+        </div>
+        <div class="ci-desc">Emerald green-gold crescent theme. Chand raat special. Eid ki khushiyaan share karo! ☪️</div>
+        <div class="ci-tags">
+          <span class="tag">Islamic Theme</span><span class="tag">Green-Gold</span>
+          <span class="tag">Stars</span><span class="tag">Crescent</span>
+        </div>
+        <a class="view-demo" href="https://wa.me/919302756802?text=Eid%20Card%20chahiye!" target="_blank">📲 Order Now</a>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</section>
+
+<!-- =================== HOW IT WORKS =================== -->
+<div class="how">
+  <div class="sec-header" style="padding-top:10px;">
+    <div class="sec-tag">✦ Simple Process ✦</div>
+    <h2 class="sec-title">Kaise Milega Card?</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="step-num">1</div>
+      <div class="step-icon">💬</div>
+      <div class="step-title">WhatsApp Karo</div>
+      <div class="step-desc">9302756802 par message karo, card type batao</div>
+    </div>
+    <div class="how-step">
+      <div class="step-num">2</div>
+      <div class="step-icon">📸</div>
+      <div class="step-title">Details Bhejo</div>
+      <div class="step-desc">Photos, names, date, venue — sab WhatsApp pe bhejo</div>
+    </div>
+    <div class="how-step">
+      <div class="step-num">3</div>
+      <div class="step-icon">⚡</div>
+      <div class="step-title">24 Hours</div>
+      <div class="step-desc">Ek din mein tumhara card taiyaar ho jaayega</div>
+    </div>
+    <div class="how-step">
+      <div class="step-num">4</div>
+      <div class="step-icon">🎴</div>
+      <div class="step-title">Share Karo!</div>
+      <div class="step-desc">WhatsApp, Instagram, Facebook — kahin bhi share karo!</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== PROMO =================== -->
+<section class="promo">
+  <h2 class="promo-title">
+    <span>Apna Card Abhi Banwao!</span>
+  </h2>
+  <p class="promo-sub">
+    Sihora aur aaspaas ke areas mein<br>
+    <strong style="color:var(--gold)">Sabse Sasta, Sabse Stylish!</strong> 🔥<br>
+    24 ghante mein delivery guaranteed!
+  </p>
+  <a class="big-wa" href="https://wa.me/919302756802?text=Namaste!%20Mujhe%20Digital%20Card%20chahiye!%20%F0%9F%8E%B4%20Price%20batao" target="_blank">
+    <span class="wa-emoji">💬</span>
+    WhatsApp Karo — Abhi!
+  </a>
+  <div class="contact-info">
+    <p>Direct call ya message:</p>
+    <div class="contact-num">📞 9302756802</div>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<div class="footer">
+  <div class="footer-brand">🎴 Digital Cards — Sihora, M.P.</div>
+  <div class="footer-text">Wedding • Birthday • Anniversary • Party • Festival • Business</div>
+  <div class="footer-text" style="margin-top:6px;">© 2026 | WhatsApp: 9302756802</div>
+</div>
+
+</body>
+</html>
